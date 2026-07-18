@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 40 43% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 10% 95%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 40 10% 95%;
+    --muted-foreground: 30 8% 51%;
+    --accent: 40 43% 58%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 15% 88%;
+    --input: 40 15% 88%;
+    --ring: 40 43% 58%;
+    --radius: 0.5rem;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'DM Sans', sans-serif;
+    --gold: #C5A265;
+    --deep-gold: #A67C00;
+    --rich-black: #1A1A1A;
+    --deep-charcoal: #333333;
+    --muted-taupe: #8A8279;
+    --off-white: #F4F4F2;
+    --clinical-blue: #6A7B8A;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--rich-black);
+    background-color: var(--off-white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Cinematic Grain Overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  transform: none;
+}
+
+
+/* Smooth Checkmark Draw */
+.draw-circle {
+  stroke-dasharray: 63;
+  stroke-dashoffset: 63;
+}
+
+.draw-check {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+}
+
+.step-item.is-inview .draw-circle {
+  animation: drawStroke 0.4s ease forwards;
+}
+
+.step-item.is-inview .draw-check {
+  animation: drawStroke 0.4s ease 0.3s forwards;
+}
+
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.step-text {
+  color: var(--muted-taupe);
+  transition: color 0.5s ease 0.2s;
+}
+
+.step-item.is-inview .step-text {
+  color: var(--rich-black);
+}
+
+/* Clinical Image Zoom */
+.service-card-img-wrapper {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.service-card-img-wrapper img {
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  transform-origin: center center;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-card:hover .service-card-img-wrapper img {
+  transform: scale(1.15);
+}
+
+/* Link hover underline */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* WhatsApp button pulse */
+@keyframes whatsappPulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+  70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+.whatsapp-btn {
+  animation: whatsappPulse 2s infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--off-white);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 3px;
+}
+
+/* Curtain reveal blocks */
+.curtain-block-front {
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background-color: var(--deep-gold);
+  transform: rotate(20deg);
+  z-index: 2;
+}
+
+.curtain-block-back {
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background-color: rgba(255, 255, 255, 0.6);
+  transform: rotate(20deg);
+  z-index: 1;
+}
+
+.curtain-img-inner {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Form select styling */
+select option {
+  background: white;
+  color: var(--rich-black);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  body::after {
+    animation: none;
+  }
+}
