@@ -270,7 +270,7 @@ export default function Doctor() {
               }}
             >
               <img
-                src="/images/doc.png"
+                src="/images/doctor.jpg"
                 alt="Dr. Ayesha Javaid, Aesthetic Physician"
                 className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.04]"
                 loading="lazy"

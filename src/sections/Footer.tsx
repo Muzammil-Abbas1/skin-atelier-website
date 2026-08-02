@@ -1,7 +1,16 @@
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Phone, Mail, MapPin, Instagram, Facebook, Clock } from 'lucide-react';
 
 export default function Footer() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const isHome = location.pathname === '/';
+
   const scrollTo = (id: string) => {
+    if (!isHome) {
+      navigate(`/#${id}`);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
@@ -100,7 +109,7 @@ export default function Footer() {
               ].map((service) => (
                 <li key={service}>
                   <button
-                    onClick={() => scrollTo('services')}
+                    onClick={() => navigate('/services')}
                     className="font-sans transition-colors duration-300 hover:text-gold"
                     style={{ fontSize: '14px', fontWeight: 300, color: '#8A8279' }}
                   >
@@ -126,15 +135,15 @@ export default function Footer() {
             </p>
             <ul className="flex flex-col gap-3">
               {[
-                { label: 'Home', id: 'hero' },
-                { label: 'Services', id: 'services' },
-                { label: 'Our Process', id: 'methodology' },
-                { label: 'About Us', id: 'atelier' },
-                { label: 'Contact', id: 'contact' },
+                { label: 'Home', action: () => scrollTo('hero') },
+                { label: 'Services', action: () => navigate('/services') },
+                { label: 'Our Process', action: () => scrollTo('methodology') },
+                { label: 'About Us', action: () => scrollTo('atelier') },
+                { label: 'Contact', action: () => scrollTo('contact') },
               ].map((link) => (
-                <li key={link.id}>
+                <li key={link.label}>
                   <button
-                    onClick={() => scrollTo(link.id)}
+                    onClick={link.action}
                     className="font-sans transition-colors duration-300 hover:text-gold"
                     style={{ fontSize: '14px', fontWeight: 300, color: '#8A8279' }}
                   >

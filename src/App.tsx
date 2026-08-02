@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from './components/Navigation';
 import WhatsAppButton from './components/WhatsAppButton';
 import BookingForm from './components/BookingForm';
+import ServicesPage from './pages/ServicesPage';
 import Hero from './sections/Hero';
 import Services from './sections/Services';
 import Methodology from './sections/Methodology';
@@ -12,11 +14,12 @@ import PrecisionResults from './sections/PrecisionResults';
 import Atelier from './sections/Atelier';
 import Footer from './sections/Footer';
 import Testimonials from './sections/testimonials';
-import Doctor from './sections/doc';
+
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const [bookingOpen, setBookingOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -38,21 +41,50 @@ export default function App() {
     };
   }, []);
 
+  // Handle hash scroll when navigating to home with hash
+  useEffect(() => {
+    if (location.pathname === '/' && location.hash) {
+      const id = location.hash.replace('#', '');
+      const el = document.getElementById(id);
+      if (el) {
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }, 300);
+      }
+    }
+  }, [location]);
+
   return (
     <div className="relative">
       <Navigation onBookClick={() => setBookingOpen(true)} />
 
-      <main>
-        <Hero />
-        <Services />
-        <Methodology />
-        <Doctor />
-        <PrecisionResults />
-        <Testimonials />
-        <Atelier />
-      </main>
-
-      <Footer />
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <>
+              <main>
+                <Hero />
+                <Services />
+                <Methodology />
+                <PrecisionResults />
+                <Testimonials />
+                <Atelier />
+              </main>
+              <Footer />
+            </>
+          }
+        />
+        <Route
+          path="/services"
+          element={
+            <>
+              <ServicesPage />
+              <Footer />
+            </>
+          }
+        />
+      </Routes>
 
       <WhatsAppButton />
       <BookingForm isOpen={bookingOpen} onClose={() => setBookingOpen(false)} />
