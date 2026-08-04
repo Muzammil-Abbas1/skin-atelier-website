@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, Crown, Gem, Star } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp } from 'lucide-react';
 import ShimmerBackground from '../components/ShimmerBackground';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -35,6 +35,16 @@ const serviceCategories: ServiceCategory[] = [
     description: 'Targeted pigment and tattoo removal using high-intensity Q-switched Nd : YAG laser.',
     image: 'https://pigmentclinics.in/wp-content/uploads/2026/03/q-switch-laser-spot-removal-1024x597.webp',
     items: ['Full Face Treatment', 'Lips Pigmentation'],
+  },
+  {
+  title: 'Hydrafacial',
+  description: 'Advanced multi-step facial treatment that deeply cleanses, exfoliates, extracts impurities, and hydrates the skin for an instant radiant glow.',
+  image: 'https://www.gallaherplasticsurgery.com/wp-content/uploads/2019/09/Female-Treatment-6.jpg',
+  items: [
+    'Premium Hydrafacial',
+    'Platinum Hydrafacial',
+    'Signature Hydrafacial'
+  ],
   },
   {
     title: 'Carbon Laser',
@@ -127,26 +137,7 @@ const serviceCategories: ServiceCategory[] = [
   },
 ];
 
-const memberships = [
-  {
-    name: 'Premium',
-    price: 'Rs. 5,000',
-    icon: <Star size={22} />,
-    perks: ['Priority Booking', '5% Off Treatments', 'Free Consultation'],
-  },
-  {
-    name: 'Platinum',
-    price: 'Rs. 8,000',
-    icon: <Gem size={22} />,
-    perks: ['Priority Booking', '10% Off Treatments', 'Free Consultation', 'Quarterly Skin Analysis'],
-  },
-  {
-    name: 'Signature',
-    price: 'Rs. 12,000',
-    icon: <Crown size={22} />,
-    perks: ['Priority Booking', '15% Off Treatments', 'Free Consultation', 'Monthly Skin Analysis', 'Dedicated Concierge'],
-  },
-];
+
 
 /* ────────────────────────────
    COMPONENT
@@ -318,117 +309,7 @@ export default function ServicesPage() {
       {/* ═══════════════════════════════════════
           MEMBERSHIP (separate premium section)
       ═══════════════════════════════════════ */}
-      <section
-        ref={membershipRef}
-        style={{
-          padding: 'clamp(40px, 8vh, 80px) clamp(1.5rem, 5vw, 5rem)',
-          backgroundColor: '#1A1A1A',
-        }}
-      >
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <p
-              className="font-sans uppercase tracking-widest mb-3"
-              style={{
-                fontSize: '13px',
-                fontWeight: 400,
-                letterSpacing: '0.15em',
-                color: '#C5A265',
-              }}
-            >
-              Exclusive Access
-            </p>
-            <h2
-              className="font-serif text-white"
-              style={{
-                fontSize: 'clamp(28px, 4vw, 48px)',
-                fontWeight: 300,
-                lineHeight: 1.1,
-                letterSpacing: '-0.02em',
-              }}
-            >
-              Membership Tiers
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {memberships.map((tier) => (
-              <div
-                key={tier.name}
-                className="membership-card group relative text-center p-8 rounded-lg transition-all duration-500 hover:-translate-y-1"
-                style={{
-                  backgroundColor: 'rgba(255,255,255,0.03)',
-                  border: '1px solid rgba(197, 162, 101, 0.25)',
-                  opacity: 0,
-                }}
-              >
-                <div
-                  className="mx-auto mb-5 flex items-center justify-center rounded-full transition-all duration-500 group-hover:scale-110"
-                  style={{
-                    width: '56px',
-                    height: '56px',
-                    backgroundColor: 'rgba(197, 162, 101, 0.12)',
-                    color: '#C5A265',
-                  }}
-                >
-                  {tier.icon}
-                </div>
-
-                <h3
-                  className="font-serif text-white mb-2"
-                  style={{
-                    fontSize: '24px',
-                    
-                    fontWeight: 400,
-                    letterSpacing: '0.02em',
-                  }}
-                >
-                  {tier.name}
-                </h3>
-
-                <p
-                  className="font-sans mb-6"
-                  style={{
-                    fontSize: '28px',
-                    fontWeight: 300,
-                    color: '#e4b96f',
-                    lineHeight: 1,
-                  }}
-                >
-                  {tier.price}
-                </p>
-
-                <div
-                  className="mx-auto mb-6"
-                  style={{
-                    width: '40px',
-                    height: '1px',
-                    backgroundColor: 'rgba(197, 162, 101, 0.4)',
-                  }}
-                />
-
-                <ul className="flex flex-col gap-2.5">
-                  {tier.perks.map((perk) => (
-                    <li
-                      key={perk}
-                      className="font-sans"
-                      style={{
-                        fontSize: '13px',
-                        fontWeight: 300,
-                        color: '#e6e1dc',
-                        letterSpacing: '0.02em',
-                      }}
-                    >
-                      {perk}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      
       {/* ═══════════════════════════════════════
           SERVICES GRID (image cards)
       ═══════════════════════════════════════ */}
